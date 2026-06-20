@@ -1,0 +1,4 @@
+# Currently the core system only needs the standard library (colorsys, math, random).
+# Add these if you extend into Week 3 statistical analysis or Week 4 plots:
+# scipy>=1.11        # for significance testing (t-test) on the survey results
+# matplotlib>=3.8     # for diversity/entropy comparison charts in the write-up

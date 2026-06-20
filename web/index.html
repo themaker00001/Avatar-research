@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avatar Generation — Research Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <p class="eyebrow">Procedural 2D Avatar Generation</p>
+  <h1>Two questions, one generator</h1>
+  <p class="hero-sub">
+    Can color theory beat random palettes for aesthetics? Can a sampling
+    strategy beat random sampling for representational diversity?
+    This demo runs the same engine both ways so you can compare directly.
+  </p>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Single avatar</h2>
+      <div class="mode-toggle">
+        <button id="mode-harmony" class="mode-btn active">Color harmony</button>
+        <button id="mode-random" class="mode-btn">Random palette</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="avatar-frame" id="avatar-frame"></div>
+      <div class="meta">
+        <dl id="avatar-meta"></dl>
+      </div>
+    </div>
+
+    <button id="regenerate" class="primary-btn">Generate new avatar</button>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Batch diversity comparison</h2>
+    </div>
+    <p class="panel-sub">
+      Generates two batches of the same size — one with uniform random
+      attribute sampling, one with the stratified diverse sampler — and
+      reports normalized Shannon entropy per attribute (1.0 = perfectly
+      even coverage across all possible values).
+    </p>
+
+    <div class="batch-controls">
+      <label for="batch-size">Batch size</label>
+      <input type="range" id="batch-size" min="6" max="48" value="12" step="6">
+      <span id="batch-size-label">12</span>
+      <button id="run-batch" class="primary-btn small">Run comparison</button>
+    </div>
+
+    <div class="entropy-results" id="entropy-results"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Week 1–2 system demo &middot; placeholder geometric parts &middot; swap in hand-drawn SVG parts in <code>assets/parts/</code></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
